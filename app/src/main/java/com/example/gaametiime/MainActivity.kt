@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.gaametiime.presentation.landing.LandingScreen
 import com.example.gaametiime.presentation.signin.SignInScreen
 import com.example.gaametiime.presentation.signup.SignUpScreen
 import com.example.gaametiime.presentation.splash.SplashScreen
@@ -30,20 +31,29 @@ class MainActivity : ComponentActivity() {
                 NavHost(navController = navController, startDestination = Splash) {
                     composable<Splash> {
                         SplashScreen(
-                            onNext = { navController.navigate(SignUp) },
+                            onNext = { navController.navigate(Landing) },
                             onOnBoard = { navController.navigate(SignUp) }
                         )
                     }
                     composable<SignUp> {
                         SignUpScreen(
-                            onSignIn = {navController.navigate(SignIn)},
-                            onNext = {}
+                            onSignIn = { navController.navigate(SignIn) },
+                            onNext = {navController.navigate(Landing)}
                         )
                     }
                     composable<SignIn> {
                         SignInScreen(
-                            onNext = {},
-                            onSignUp = {navController.navigate(SignUp)}
+                            onNext = {navController.navigate(Landing)},
+                            onSignUp = { navController.navigate(SignUp) }
+                        )
+                    }
+                    composable<Landing> {
+                        LandingScreen(
+                            onStatisticClick = {},
+                            onDiscoverClick = {},
+                            onChatClick = {},
+                            onProfileClick = {},
+                            onScheduleClick = {}
                         )
                     }
                 }

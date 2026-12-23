@@ -12,13 +12,13 @@ class SplashVM(
     private val getUserIdUseCase: GetUserIdUseCase
 ): ViewModel() {
 
-    private val _state = MutableStateFlow<Boolean?>(null)
+    private val _state = MutableStateFlow(SplashState())
     val state = _state.asStateFlow()
 
     init {
         viewModelScope.launch {
-            val result = getUserIdUseCase().toString()
-            _state.value = result.isNotBlank()
+            val result = getUserIdUseCase()
+            _state.update { it.copy(userId = result.toString()) }
         }
     }
 

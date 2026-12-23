@@ -10,3 +10,6 @@ object SignUp
 
 @Serializable
 object SignIn
+
+@Serializable
+object Landing

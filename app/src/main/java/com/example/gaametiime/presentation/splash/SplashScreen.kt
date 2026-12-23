@@ -29,13 +29,10 @@ fun SplashScreen(
     onOnBoard: () -> Unit
 ) {
     val state by vm.state.collectAsState()
-    LaunchedEffect(state) {
+    LaunchedEffect(state.userId) {
         delay(3000.milliseconds)
-        when (state) {
-            true -> onNext()
-            false -> onOnBoard()
-            null -> TODO()
-        }
+//        if (state.userId.isNotBlank()) onNext() else onOnBoard()
+        onOnBoard()
     }
 
     Column(

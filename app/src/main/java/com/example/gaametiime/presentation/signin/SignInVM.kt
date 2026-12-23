@@ -20,17 +20,17 @@ class SignInVM(
         if (_state.value.mailInput.isNotBlank() &&
             _state.value.passInput.isNotBlank()
         )
-            try {
+            viewModelScope.launch {
                 _state.update { it.copy(isLoading = true) }
-                viewModelScope.launch {
+                try {
                     signInUseCase(
                         mail = _state.value.mailInput,
                         pass = _state.value.passInput
                     )
+                    _state.update { it.copy(isLoading = false, isAuthComplete = true) }
+                } catch (e: Exception) {
+                    _state.update { it.copy(isLoading = false, errorMsg = e.message.toString()) }
                 }
-                _state.update { it.copy(isLoading = false, isAuthComplete = true) }
-            } catch (e: Exception) {
-                _state.update { it.copy(isLoading = false, errorMsg = e.message.toString()) }
             }
     }
 
