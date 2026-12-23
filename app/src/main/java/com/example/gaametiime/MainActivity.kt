@@ -93,7 +93,16 @@ class MainActivity : ComponentActivity() {
                     }
 
                     composable<CombatInfo> {
-                        CombatInfoScreen(backClick = {navController.popBackStack()})
+                        CombatInfoScreen(
+                            backClick = { navController.popBackStack() },
+                            onDiscoverClick = {
+                                navController.navigate(Discover) {
+                                    popUpTo(0) {
+                                        inclusive = true
+                                    }
+                                }
+                            }
+                        )
                     }
                 }
             }

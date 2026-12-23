@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.gaametiime.R
 import com.example.gaametiime.presentation.combatinfo.common.CombatDateCard
+import com.example.gaametiime.presentation.common.SuccessScreen
 import com.example.uikit.UiKitButton
 import com.example.uikit.UiKitCheckBox
 import com.example.uikit.UiKitColors
@@ -49,13 +50,10 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun CombatInfoScreen(
     vm: CombatInfoVM = koinViewModel(),
-    backClick: () -> Unit
+    backClick: () -> Unit,
+    onDiscoverClick: () -> Unit
 ) {
     val state by vm.state.collectAsState()
-
-    LaunchedEffect(state.isJoined) {
-        if (state.isJoined) Log.d("SCREEN", "Круто!!!")
-    }
 
     Scaffold(modifier = Modifier.fillMaxSize()) { inp ->
         LazyColumn(
@@ -231,6 +229,14 @@ fun CombatInfoScreen(
             }
 
         }
+
+        if (state.isJoined) SuccessScreen(
+            title = "Successfully \n" +
+                    "Join Combat",
+            descri = "Wanna know more \ninformation bout’ this \ncompetition?",
+            onClickButton = onDiscoverClick,
+            buttonTitle = "Discover combats"
+        )
 
 
     }
