@@ -20,6 +20,14 @@ import com.example.gaametiime.presentation.signup.SignUpScreen
 import com.example.gaametiime.presentation.splash.SplashScreen
 import com.example.gaametiime.presentation.ui.theme.GaameTiimeTheme
 
+/**
+ * Класс для запуска основного активити
+ *
+ * Дата: 23.12.2026
+ *
+ * Участник номер 1
+ */
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

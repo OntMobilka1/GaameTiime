@@ -9,6 +9,14 @@ import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
 import org.koin.core.logger.Level
 
+/**
+ * Класс приложения запуска иньекции зависимостей Koin
+ *
+ * Дата: 23.12.2026
+ *
+ * Участник номер 1
+ */
+
 class App: Application() {
     override fun onCreate() {
         super.onCreate()

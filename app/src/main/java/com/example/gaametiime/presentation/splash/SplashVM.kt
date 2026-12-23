@@ -8,6 +8,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/**
+ * Класс вьюмодель для экрана сплеш
+ *
+ * Дата: 23.12.2026
+ *
+ * Участник номер 1
+ */
+
 class SplashVM(
     private val getUserIdUseCase: GetUserIdUseCase
 ): ViewModel() {
