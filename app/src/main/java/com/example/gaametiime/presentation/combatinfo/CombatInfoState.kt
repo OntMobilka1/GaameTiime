@@ -2,6 +2,15 @@ package com.example.gaametiime.presentation.combatinfo
 
 import com.example.network.domain.model.GameModel
 
+/**
+ * Класс данных для экрана комбат инфо
+ *
+ * Дата: 23.12.2026
+ *
+ * Участник номер 1
+ */
+
+
 data class CombatInfoState(
     val gameName: String = "",
     val gameStatus: String = "",

@@ -10,6 +10,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/**
+ * Класс вьюмодели для экрана дискавер
+ *
+ * Дата: 23.12.2026
+ *
+ * Участник номер 1
+ */
+
+
 class DiscoverVM(
     private val getGamesListUseCase: GetGamesListUseCase,
     private val getUsersListUseCase: GetUsersListUseCase

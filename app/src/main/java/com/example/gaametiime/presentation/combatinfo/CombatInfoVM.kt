@@ -15,6 +15,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/**
+ * Класс вьюмодели для экрана комбат инфо
+ *
+ * Дата: 23.12.2026
+ *
+ * Участник номер 1
+ */
+
+
 class CombatInfoVM(
     savedStateHandle: SavedStateHandle,
     private val getGameByIdUseCase: GetGameByIdUseCase,
