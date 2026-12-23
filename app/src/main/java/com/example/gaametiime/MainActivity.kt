@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.gaametiime.presentation.discover.DiscoverScreen
 import com.example.gaametiime.presentation.landing.LandingScreen
 import com.example.gaametiime.presentation.signin.SignInScreen
 import com.example.gaametiime.presentation.signup.SignUpScreen
@@ -58,11 +59,14 @@ class MainActivity : ComponentActivity() {
                     composable<Landing> {
                         LandingScreen(
                             onStatisticClick = {},
-                            onDiscoverClick = {},
+                            onDiscoverClick = {navController.navigate(Discover)},
                             onChatClick = {},
                             onProfileClick = {},
                             onScheduleClick = {}
                         )
+                    }
+                    composable<Discover> {
+                        DiscoverScreen()
                     }
                 }
             }

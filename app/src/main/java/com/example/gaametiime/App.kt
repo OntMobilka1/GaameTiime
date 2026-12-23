@@ -2,6 +2,7 @@ package com.example.gaametiime
 
 import android.app.Application
 import com.example.gaametiime.di.AuthModule
+import com.example.gaametiime.di.GameModule
 import com.example.gaametiime.di.ProfileModule
 import com.example.gaametiime.di.ViewModelModule
 import org.koin.android.ext.koin.androidContext
@@ -23,7 +24,7 @@ class App: Application() {
         startKoin {
             androidContext(this@App)
             androidLogger(Level.DEBUG)
-            modules(ViewModelModule, ProfileModule, AuthModule)
+            modules(ViewModelModule, ProfileModule, AuthModule, GameModule)
         }
     }
 }

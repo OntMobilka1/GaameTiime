@@ -13,3 +13,6 @@ object SignIn
 
 @Serializable
 object Landing
+
+@Serializable
+object Discover
