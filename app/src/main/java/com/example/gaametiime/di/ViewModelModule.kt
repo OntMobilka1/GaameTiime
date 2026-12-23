@@ -1,5 +1,6 @@
 package com.example.gaametiime.di
 
+import com.example.gaametiime.presentation.combatinfo.CombatInfoVM
 import com.example.gaametiime.presentation.discover.DiscoverVM
 import com.example.gaametiime.presentation.landing.LandingVM
 import com.example.gaametiime.presentation.signin.SignInVM
@@ -14,4 +15,5 @@ val ViewModelModule = module {
     viewModelOf(::SignInVM)
     viewModelOf(::LandingVM)
     viewModelOf(::DiscoverVM)
+    viewModelOf(::CombatInfoVM)
 }

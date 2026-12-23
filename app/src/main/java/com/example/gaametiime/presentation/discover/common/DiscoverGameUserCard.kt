@@ -32,8 +32,8 @@ fun DiscoverGameUserCard(
         Spacer(Modifier.height(4.dp))
         Text(
             text = name.ifBlank { "Loading..." },
-            fontSize = 10.sp,
-            fontFamily = UiKitTypography.poppinsReg
+            fontSize = 6.sp,
+            fontFamily = UiKitTypography.poppinsBold
         )
     }
 }

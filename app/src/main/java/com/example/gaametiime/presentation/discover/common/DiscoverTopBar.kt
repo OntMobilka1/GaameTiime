@@ -1,6 +1,7 @@
 package com.example.gaametiime.presentation.discover.common
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,7 +28,8 @@ import com.example.uikit.UiKitTypography
 
 @Composable
 fun DiscoverTopBar(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    backClick: () -> Unit
 ) {
     Column(
         modifier = modifier
@@ -42,7 +44,8 @@ fun DiscoverTopBar(
         Icon(
             painter = painterResource(R.drawable.back_icon),
             contentDescription = null,
-            tint = Color.White
+            tint = Color.White,
+            modifier = Modifier.clickable(onClick = backClick)
         )
         Spacer(Modifier.height(36.dp))
         Row(

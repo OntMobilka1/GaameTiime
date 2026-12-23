@@ -1,6 +1,7 @@
 package com.example.gaametiime.presentation.discover.common
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,12 +29,13 @@ fun DiscoverGameItem(
     gameName: String,
     gameStatus: String,
     gameWinPrice: String,
-
+    onClick: () -> Unit
     ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(64.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 30.dp)
             .clip(RoundedCornerShape(10.dp))
             .border(
                 width = 2.dp,
@@ -88,7 +90,8 @@ private fun StatusItem(
         Text(
             text = descr,
             fontSize = 6.sp,
-            fontFamily = UiKitTypography.poppinsReg
+            fontFamily = UiKitTypography.poppinsBold,
+            color = UiKitColors.redMainFA5075
         )
     }
 }
