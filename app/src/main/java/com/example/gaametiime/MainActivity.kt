@@ -11,7 +11,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.gaametiime.ui.theme.GaameTiimeTheme
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.gaametiime.presentation.signin.SignInScreen
+import com.example.gaametiime.presentation.signup.SignUpScreen
+import com.example.gaametiime.presentation.splash.SplashScreen
+import com.example.gaametiime.presentation.ui.theme.GaameTiimeTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,29 +25,29 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             GaameTiimeTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                val navController = rememberNavController()
+
+                NavHost(navController = navController, startDestination = Splash) {
+                    composable<Splash> {
+                        SplashScreen(
+                            onNext = { navController.navigate(SignUp) },
+                            onOnBoard = { navController.navigate(SignUp) }
+                        )
+                    }
+                    composable<SignUp> {
+                        SignUpScreen(
+                            onSignIn = {navController.navigate(SignIn)},
+                            onNext = {}
+                        )
+                    }
+                    composable<SignIn> {
+                        SignInScreen(
+                            onNext = {},
+                            onSignUp = {navController.navigate(SignUp)}
+                        )
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    GaameTiimeTheme {
-        Greeting("Android")
     }
 }

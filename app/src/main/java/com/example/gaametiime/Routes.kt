@@ -1,0 +1,12 @@
+package com.example.gaametiime
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+object Splash
+
+@Serializable
+object SignUp
+
+@Serializable
+object SignIn
