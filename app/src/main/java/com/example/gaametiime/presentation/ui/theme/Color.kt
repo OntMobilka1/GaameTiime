@@ -1,4 +1,4 @@
-package com.example.gaametiime.ui.theme
+package com.example.gaametiime.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
