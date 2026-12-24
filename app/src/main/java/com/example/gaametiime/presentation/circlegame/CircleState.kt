@@ -14,7 +14,8 @@ data class CircleState(
     val seconds: Long = 0L,
     val minutes: Long = 0L,
     val timerState: Boolean = false,
-    val isGameEnded: Boolean = false
+    val isGameEnded: Boolean = false,
+    val errorMsg: String = "",
 )
 
 enum class PlayerType(val correctColumn: String) {

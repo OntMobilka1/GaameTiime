@@ -62,6 +62,7 @@ class CircleVM(
                 _state.update { it.copy(isGameEnded = true) }
             } catch (e: Exception) {
                 Log.e("Circle", e.message.toString())
+                _state.update { it.copy(errorMsg = e.message.toString(), isGameEnded = true) }
             }
         }
     }
@@ -108,5 +109,9 @@ class CircleVM(
                 }
             }
         }
+    }
+
+    fun errorClr() {
+        _state.update { it.copy(errorMsg = "") }
     }
 }
