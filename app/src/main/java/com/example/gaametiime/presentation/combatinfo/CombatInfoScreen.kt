@@ -51,7 +51,7 @@ import org.koin.androidx.compose.koinViewModel
 fun CombatInfoScreen(
     vm: CombatInfoVM = koinViewModel(),
     backClick: () -> Unit,
-    onDiscoverClick: () -> Unit
+    onGameStartClick: (Long) -> Unit
 ) {
     val state by vm.state.collectAsState()
 
@@ -233,9 +233,9 @@ fun CombatInfoScreen(
         if (state.isJoined) SuccessScreen(
             title = "Successfully \n" +
                     "Join Combat",
-            descri = "Wanna know more \ninformation bout’ this \ncompetition?",
-            onClickButton = onDiscoverClick,
-            buttonTitle = "Discover combats"
+            descri = "Go and play the game",
+            onClickButton = { onGameStartClick(state.gameId) },
+            buttonTitle = "Play game"
         )
 
 

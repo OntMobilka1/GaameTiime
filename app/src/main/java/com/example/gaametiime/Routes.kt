@@ -19,3 +19,6 @@ object Discover
 
 @Serializable
 data class CombatInfo(val gameId: Long)
+
+@Serializable
+data class CircleGame(val gameId: Long)

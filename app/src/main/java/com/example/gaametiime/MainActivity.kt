@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.gaametiime.presentation.circlegame.CircleScreen
 import com.example.gaametiime.presentation.combatinfo.CombatInfoScreen
 import com.example.gaametiime.presentation.discover.DiscoverScreen
 import com.example.gaametiime.presentation.landing.LandingScreen
@@ -27,7 +28,7 @@ import com.example.gaametiime.presentation.ui.theme.GaameTiimeTheme
  *
  * Дата: 23.12.2026
  *
- * Участник номер 1
+ * Участник Даня
  */
 
 class MainActivity : ComponentActivity() {
@@ -95,6 +96,14 @@ class MainActivity : ComponentActivity() {
                     composable<CombatInfo> {
                         CombatInfoScreen(
                             backClick = { navController.popBackStack() },
+                            onGameStartClick = { gameId ->
+                                navController.navigate(CircleGame(gameId = gameId))
+                            }
+                        )
+                    }
+
+                    composable<CircleGame> {
+                        CircleScreen(
                             onDiscoverClick = {
                                 navController.navigate(Discover) {
                                     popUpTo(0) {
@@ -109,3 +118,4 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
