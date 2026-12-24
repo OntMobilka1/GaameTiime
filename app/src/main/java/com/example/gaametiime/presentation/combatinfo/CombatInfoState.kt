@@ -12,6 +12,7 @@ import com.example.network.domain.model.GameModel
 
 
 data class CombatInfoState(
+    val gameId: Long = 0L,
     val gameName: String = "",
     val gameStatus: String = "",
     val gameWinPrice: String = "",

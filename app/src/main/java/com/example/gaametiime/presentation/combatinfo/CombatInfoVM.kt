@@ -46,6 +46,7 @@ class CombatInfoVM(
 
                 _state.update {
                     it.copy(
+                        gameId = result.id,
                         gameName = result.name,
                         gameStatus = result.status,
                         gameWinPrice = result.winPrice,
