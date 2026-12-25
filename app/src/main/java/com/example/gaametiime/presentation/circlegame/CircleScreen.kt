@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.gaametiime.presentation.common.AlertCustom
 import com.example.gaametiime.presentation.common.SuccessScreen
 import com.example.uikit.UiKitButton
 import com.example.uikit.UiKitColors
@@ -65,6 +66,10 @@ fun CircleScreen(
             descri = "",
             onClickButton = onDiscoverClick,
             buttonTitle = "Discover combats"
+        )
+        if (state.errorMsg.isNotBlank()) AlertCustom(
+            onDismissReq = vm::errorClr,
+            content = state.errorMsg
         )
     }
 }
